@@ -1,0 +1,707 @@
+/* =========================================
+   VARIABLES & BASE
+========================================= */
+:root {
+  --black: #0A0A0A;
+  --white: #FFFFFF;
+  --gold: #D4AF37;
+  --green: #CDE4CE;
+  --font-primary: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--white);
+  font-family: var(--font-primary);
+  color: var(--black);
+  line-height: 1.65;
+}
+
+/* Max-width centralisé pour toutes les pages */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: rgba(9, 133, 71, 0.85);
+  padding: 18px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2000;
+}
+
+.logo img {
+  height: 25px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+nav a {
+  color: var(--white);
+  font-weight: 500;
+  transition: .3s;
+  text-decoration: none
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.btn {
+  border: 1px solid var(--gold);
+  padding: 10px 20px;
+  border-radius: 6px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.hamburger {
+  display: none;
+  font-size: 30px;
+  color: var(--white);
+  cursor: pointer;
+}
+
+@media(max-width: 900px) {
+  nav {
+    position: fixed;
+    top: 78px;
+    right: -100%;
+    flex-direction: column;
+    background: var(--black);
+    width: 260px;
+    height: 100vh;
+    padding-top: 50px;
+    transition: .4s;
+  }
+  nav.show { right: 0; }
+  .hamburger { display: block; }
+}
+
+/* =========================================
+   HERO
+========================================= */
+.hero {
+  height: 95vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+    overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1;
+}
+
+.hero > * { position: relative; color: var(--white);z-index: 2 }
+
+.hero h1 {
+
+  font-weight: 700;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  margin-top: 12px;
+  opacity: .9;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit; /* reprend l'image du parent */
+    filter: blur(2px);
+    transform: scale(1.1); /* évite les bords visibles */
+    z-index: 1;
+}
+
+/* CTA */
+.cta, .cta-outline {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 40px;
+  font-weight: 600;
+  margin-top: 25px;
+  transition: 0.3s ease;
+}
+
+/* Bouton principal */
+.cta {
+  background: var(--gold);
+  color: var(--black);
+  text-decoration: none;
+}
+
+.cta:hover {
+  opacity: .85;
+  transform: translateY(-3px);
+}
+
+/* Bouton contour */
+.cta-outline {
+  border: 2px solid var(--gold);
+  background: transparent;
+  color: var(--white);
+  margin-left: 12px; 
+  text-decoration: none;
+}
+
+.cta-outline:hover {
+  background: var(--gold);
+  color: var(--black);
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   SECTIONS (structure commune)
+========================================= */
+.section {
+  padding: 100px 0;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 2.4rem;
+  margin-bottom: 20px;
+}
+
+.section h2::after {
+  content: "";
+  width: 70px;
+  height: 3px;
+  background: var(--gold);
+  display: block;
+  margin: 12px auto 0;
+}
+
+/* =========================================
+   IMAGES EN LIGNE (intro, pôles, partenaires)
+========================================= */
+.img {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: nowrap;
+  margin-top: 45px;
+}
+
+.img img {
+  width: 31%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.img img:hover {
+  transform: scale(1.05);
+}
+
+/* =========================================
+   CARDS (Voyages, Airbnb, Partenaires)
+========================================= */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: 50px;
+}
+
+.card {
+  background: var(--white);
+  width: 600px;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+  transition: .3s;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(0,0,0,0.18);
+}
+
+.card img {
+  width: 100%;
+  height: 170px;
+  border-radius: 10px;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+
+.experiences {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.experiences h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: var(--black); 
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 90%;
+    margin: auto;
+}
+
+.cart {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.cart:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+}
+
+.cart img {
+    width: 80%;
+    height: 200px;
+    object-fit: cover;
+    padding: 10px;
+}
+
+.cart p {
+    padding: 15px 20px;
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.4;
+}
+
+.travel-cards {
+    display: flex;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    margin:30px ;
+    
+}
+
+.card1{
+    background: var(--white);
+    box-shadow: 0px 5px 18px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: .3s;
+    padding: 24px;
+    width: 50%;
+  
+}
+
+.card1:hover {
+    transform: translateY(-6px);
+}
+
+/* Conteneur de l'image */
+.card1 img {
+    width: 100%;
+    height: 100px; /* Tu peux augmenter ou réduire cette hauteur */
+    overflow: hidden;
+    border-bottom: 4px solid var(--gold);
+    border-radius: 20px;
+}
+
+/* Image visible et bien cadrée */
+.card1-img img {
+    width: 10%;
+    height: 10%;
+    object-fit: cover;   /* remplit sans écraser */
+    object-position: center; /* centre l'image */
+    transition: .3s;
+}
+
+.card1:hover .card-img img {
+    transform: scale(1.07); /* Léger zoom au survol */
+}
+
+.card1 h3 {
+    margin-top: 18px;
+    font-size: 20px;
+    color: var(--green-dark);
+    font-weight: 600;
+}
+
+.card1 p {
+    padding: 0 18px;
+    margin-top: 10px;
+    color: #666;
+    font-size: 15px;
+}
+
+
+/* =========================================
+   FORMULAIRES (Contact + Confier Bien)
+========================================= */
+form {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 35px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+  max-width: 700px;
+  margin: auto;
+  background-color: var(--green);
+}
+form .cta{
+  border: 2px solid var(--gold);
+  background: var(--white);
+  color: var(--black);
+  margin-left: 12px; 
+  text-decoration: none;
+   display: inline-block;
+  padding: 14px 32px;
+  border-radius: 40px;
+  font-weight: 600;
+  margin-top: 25px;
+  transition: 0.3s ease;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  margin-top: 14px;
+  transition: .3s;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212,175,55,0.35);
+  outline: none;
+}
+
+.section ul {
+    list-style: none;
+    padding: 0;
+    margin: 2rem auto 0 auto;
+    max-width: 600px;
+    text-align: left;
+    line-height: 1.8;
+    font-size: 1.15rem;
+    border-left: 3px solid var(--gold);
+    padding-left: 1rem;
+}
+
+.section ul li::before {
+    color: var(--gold);
+    font-weight: bold;
+    display: inline-block;
+    width: 1rem;
+    margin-left: -1rem;
+}
+
+.team-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.team-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 1.5rem;
+    width: 220px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.team-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+}
+
+.team-card h3 {
+    margin-bottom: 0.3rem;
+    color: var(--black);
+}
+
+.team-card p {
+    font-size: 0.95rem;
+    color: #333;
+}
+
+/* =========================================
+   PAGE CONTACT
+========================================= */
+
+/* ==== CONTACT EN 1 COLONNE (MODE B) ==== */
+
+.page-contact {
+  background: var(--green);
+  padding: 140px 0; /* Respiration */
+ 
+}
+
+.contact-wrapper {
+  max-width: 850px;
+  margin: auto;
+  display: block;
+  text-align: center;
+  padding: 0 20px;
+  margin-top: 120px;
+}
+
+/* Bloc texte haut */
+.contact-wrapper .left {
+  width: 100%;
+  margin-bottom: 40px;
+  line-height: 1.9;
+  font-size: 1.15rem;
+}
+
+.contact-wrapper .left h2 {
+  font-size: 2.3rem;
+  margin-bottom: 15px;
+}
+
+/* Formulaire centré */
+.contact-wrapper .right {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+ 
+}
+
+.contact-wrapper form {
+  width: 80%;
+  max-width: 650px;
+  padding: 45px;
+  border-radius: 16px;
+   background-color: var(--green);
+   margin:40px;
+}
+
+.contact-wrapper form button {
+
+ border: 2px solid var(--gold);
+  background: var(--white);
+  color: var(--black);
+  margin-left: 12px; 
+  text-decoration: none;
+   display: inline-block;
+  padding: 14px 32px;
+  border-radius: 40px;
+  font-weight: 600;
+  margin-top: 25px;
+  transition: 0.3s ease;
+}
+
+/* Plus d’air entre les champs */
+.contact-wrapper form input,
+.contact-wrapper form textarea {
+  margin-bottom: 25px;
+  padding: 18px;
+  font-size: 1rem;
+}
+
+/* Responsive parfait */
+@media(max-width: 600px) {
+  .contact-wrapper form {
+    padding: 28px;
+  }
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+.footer {
+    background-color: #000;
+    color: #f5f5f5;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 50px 80px;
+    flex-wrap: wrap;
+    gap: 40px;
+    border-top: 2px solid #d4af37; /* or royal */
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- Lueur dorée animée sur le bord supérieur --- */
+.footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -200px;
+    width: 200px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    animation: shine 4s infinite linear;
+}
+
+@keyframes shine {
+    0% { left: -200px; opacity: 0; }
+    50% { opacity: 1; }
+    100% { left: 100%; opacity: 0; }
+}
+
+.footer-left, .footer-center, .footer-right {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-left h3 {
+    color: #d4af37;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+/* Ligne animée sous le titre */
+.footer-left h3::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: #d4af37;
+    transition: width 0.4s ease;
+}
+
+.footer-left h3:hover::after {
+    width: 80px;
+}
+
+.footer-left p {
+    color:var(--white);
+    line-height: 1.6;
+}
+
+.footer-center h4,
+.footer-right h4 {
+    color:var(--gold);
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    letter-spacing: 1px;
+}
+
+.footer-center ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-center ul li {
+    margin-bottom: 10px;
+}
+
+.footer-center ul li a {
+    color: var(--white);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* --- Ligne dorée animée sous chaque lien --- */
+.footer-center ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0%;
+    height: 2px;
+    background-color: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.footer-center ul li a:hover {
+    color:var(--gold);
+}
+
+.footer-center ul li a:hover::after {
+    width: 100%;
+}
+
+.social-icons a {
+    color:var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    padding: 10px;
+    margin-right: 10px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background-color: var(--gold);
+    color: #000;
+    box-shadow: 0 0 10px var(--gold);
+}
+
+.footer-right p {
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: var(--black);
+    text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .footer-right p {
+        text-align: center;
+    }
+
+    .social-icons a {
+        margin: 5px;
+    }
+}
+
