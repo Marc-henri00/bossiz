@@ -5,7 +5,7 @@
 @section('content')
 
 <!-- HERO -->
-<section class="hero" style="background-image: url('{{ asset('images/logo.jpg') }}');">
+<section class="hero" style="background-image: url('{{ asset('images/logo2.jpg') }}');">
     <div>
         <h1>À propos de Bossiz Sénégal</h1>
         <p>

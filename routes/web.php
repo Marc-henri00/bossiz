@@ -15,5 +15,5 @@ Route::get('/innovation', [PageController::class, 'innovation'])->name('innovati
 Route::get('/partenariats', [PageController::class, 'partenariats'])->name('partenariats');
 Route::get('/apropos', [PageController::class, 'apropos'])->name('apropos');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
-Route::post('/confier-bien', [BienController::class, 'store'])->name('confier.bien');
+Route::post('/confier-bien', [Biencontroller::class, 'store'])->name('confier.bien');
 

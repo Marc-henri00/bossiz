@@ -14,7 +14,7 @@
     <!-- Navbar -->
    <header>
     <div class="logo">
-        <img src="{{ asset('images/logo.jpg') }}" alt="Bossiz Sénégal">
+        <img src="{{ asset('images/logo2.jpg') }}" alt="Bossiz Sénégal">
     </div>
 
     <div class="hamburger" onclick="toggleMenu()">
@@ -78,5 +78,14 @@
 </footer>
 
 
+</body><!-- Bouton WhatsApp -->
+<a href="https://wa.me/2250574958710" target="_blank" class="whatsapp-float">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+<!-- Ton script JS global -->
+<script src="{{ asset('js/app.js') }}"></script>
 </body>
+</html>
+>
 </html>
