@@ -52,10 +52,10 @@
         @csrf
 
         <label>Nom complet</label>
-        <input type="text" name="nom" required placeholder="Votre nom">
+        <input type="text" name="titre" required placeholder="Votre nom">
 
         <label>Contact / Email</label>
-        <input type="text" name="contact" required placeholder="Email ou téléphone">
+        <input type="email" name="email" required placeholder="Votre email">
 
         <label>Type de bien</label>
         <select name="type" required>
@@ -69,11 +69,20 @@
         <label>Adresse du bien</label>
         <input type="text" name="adresse" required placeholder="Ville / Quartier">
 
-        <label>Photos du bien</label>
-        <input type="file" name="photos[]" multiple>
+        <label>Nombre de chambres</label>
+        <input type="number" name="nombre_chambres" min="0" placeholder="0">
+
+        <label>Nombre de salles de bain</label>
+        <input type="number" name="nombre_salles_bain" min="0" placeholder="0">
+
+        <label>Prix par nuit (optionnel)</label>
+        <input type="number" name="prix_nuit" min="0" step="0.01" placeholder="Prix">
+
+        <label>Photo principale (optionnelle)</label>
+        <input type="file" name="photo_principale" accept="image/*">
 
         <label>Description / Détails supplémentaires</label>
-        <textarea name="details" rows="4" placeholder="Détails, particularités, demandes…"></textarea>
+        <textarea name="description" rows="4" placeholder="Détails, particularités, demandes…"></textarea>
 
         <button type="submit" class="cta">Envoyer</button>
     </form>
